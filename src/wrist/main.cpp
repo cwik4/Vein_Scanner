@@ -23,9 +23,9 @@ struct __attribute__((packed)) Packet {
 };
 
 uint8_t bitmap[3][FRAME_BYTES];
-volatile int  writeBuf   = 0;    // radio writes here
-volatile int  readyBuf   = -1;   // newest complete frame (-1 = none)
-volatile int  drawingBuf = -1;   // buffer the screen is reading
+volatile int  writeBuf   = 0; 
+volatile int  readyBuf   = -1;   
+volatile int  drawingBuf = -1;   
 volatile bool frameReady = false;
 
 uint8_t  custom_mac[] = {0x7C, 0x4F, 0xAD, 0xB9, 0xB2, 0x1C};
@@ -68,7 +68,7 @@ void setup() {
   tft->fillScreen(BLACK);
 
   // green palette (green is unaffected by the panel's red/blue swap)
-  for (int i = 0; i < 16; i++) palette[i] = tft->color565(0, i * 17, 0);
+  for (int i = 0; i < 16; i++) {int v = i * 17;palette[i] = tft->color565(v, v, v);}
 
   WiFi.mode(WIFI_STA);
   esp_wifi_set_mac(WIFI_IF_STA, custom_mac);
@@ -79,7 +79,7 @@ void setup() {
   delay(100);
   tft->fillScreen(BLACK);
   tft->drawRect(0, 0, tft->width(), tft->height(), WHITE);
-  Serial.printf("%d x %d\n", tft->width(), tft->height());      // clear again after WiFi start-up
+  Serial.printf("%d x %d\n", tft->width(), tft->height());     
   Serial.println("RX ready");
 }
 
